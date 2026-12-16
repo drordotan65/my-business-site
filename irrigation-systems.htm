@@ -125,6 +125,7 @@ h1{font-size:clamp(62px,9.2vw,136px);line-height:.86}
 .quotes figure{margin:0;border-top:3px solid var(--green);padding-top:22px}
 .quotes img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:18px}
 .quotes blockquote{margin:0;font-size:23px;line-height:1.5}
+.quotes figure:only-child blockquote{font-size:clamp(28px,3.6vw,44px);line-height:1.3;font-weight:600}
 .quotes figcaption{margin-top:14px;font-weight:800;color:var(--green-deep)}
 
 details{border-bottom:1px solid #bccbd6}
@@ -373,8 +374,9 @@ var OFFER_END = "";     // תאריך סיום אמיתי, למשל "2027-01-31"
 var PHOTOS    = [];     // למשל [["img/controller.jpg","מחשב ההשקיה בחממה"]]
 
 // המלצות: רק של לקוחות אמיתיים שאישרו פרסום. img לא חובה.
-// { text: "מה הלקוח כתב", name: "שם פרטי", place: "יישוב", type: "חממה", img: "img/photo.jpg" },
+// { text: "מה הלקוח כתב", name: "שם פרטי", place: "יישוב", type: "חממה", since: "שנה עם המערכת", img: "img/photo.jpg" },
 var REVIEWS = [
+  { text: "רכשתי ואני מאוד מרוצה. השירות של דרור 10!", name: "יובל", type: "גינה פרטית", since: "שנתיים עם המערכת" }
 ];
 var GOOGLE_REVIEWS = "";  // קישור לביקורות בגוגל. ריק = הכפתור מוסתר
 // ================================
@@ -398,7 +400,7 @@ if (REVIEWS.length) {
   var q = document.querySelector("#reviews .quotes");
   REVIEWS.forEach(function (r) {
     var f = document.createElement("figure");
-    var who = [r.name, r.type, r.place].filter(Boolean).join(", ");
+    var who = [r.name, r.type, r.place, r.since].filter(Boolean).join(", ");
     if (r.img) {
       var im = new Image(); im.loading = "lazy"; im.src = r.img; im.alt = "ההתקנה אצל " + who; f.appendChild(im);
     }
