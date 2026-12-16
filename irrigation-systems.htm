@@ -80,6 +80,20 @@ h1{font-size:clamp(62px,9.2vw,136px);line-height:.86}
 .split{display:grid;grid-template-columns:1fr 1fr;padding:0}
 .split>div{padding:clamp(52px,7vw,96px) var(--pad)}
 
+/* outputs per device: pick a size */
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border:3px solid var(--navy);border-radius:12px;overflow:hidden;background:#fff}
+.sizes a{text-align:center;text-decoration:none;padding:30px 12px 26px;transition:background-color .15s}
+.sizes a+a{border-inline-start:3px solid var(--navy)}
+.sizes a:hover{background:var(--sun)}
+.sizes .big{display:block;font-size:clamp(84px,15vw,190px);line-height:.8;color:var(--navy)}
+.sizes b{display:block;margin-top:14px;line-height:1.3}
+.sizes span:last-child{font-weight:800;color:var(--green-deep);text-decoration:underline}
+.sizes a:hover span:last-child{color:var(--navy-deep)}
+
+.net{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;align-items:center}
+.net>svg{width:100%;height:auto;display:block}
+.net text{font-family:var(--body);font-weight:800;text-anchor:middle}
+
 /* question list: every need gets the same answer */
 .yes{list-style:none;padding:0;margin-top:44px;border-top:3px solid var(--navy)}
 .yes li{display:grid;grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.5fr) 160px;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid #bccbd6}
@@ -124,7 +138,8 @@ footer nav a{padding:8px 0}
   .yes li{grid-template-columns:1fr auto}
   .yes p,.yes a{grid-column:1/-1}
   .yes a{padding:6px 0}
-  .who{grid-template-columns:1fr}
+  .who,.net{grid-template-columns:minmax(0,1fr)}
+  .sizes a{padding:22px 4px 18px;font-size:17px}
   .btns .btn{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -192,6 +207,39 @@ footer nav a{padding:8px 0}
     <h2>אין חשמל?</h2>
     <p class="lead">השמש ששרפה אותך עד היום תעבוד בשבילך. פאנל סולארי, סוללה, וההשקיה רצה.</p>
     <div class="btns"><a class="btn call" data-wa="היי דרור, אין לי חשמל בשטח. אני רוצה לשמוע על הפתרון הסולארי" data-at="solar" href="https://wa.me/972507979735">אני רוצה סולארי</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>צריך הרבה ברזים? תבחר מספר.</h2>
+    <p class="lead">כל מכשיר מגיע עם 8, 16 או 24 יציאות פיזיות. לא הספיק? מוסיפים עוד מכשיר.</p>
+    <div class="sizes">
+      <a data-wa="היי דרור, אני מתעניין במכשיר עם 8 יציאות" data-at="outputs-8" href="https://wa.me/972507979735"><span class="big">8</span><b>יציאות</b><span>אני צריך 8</span></a>
+      <a data-wa="היי דרור, אני מתעניין במכשיר עם 16 יציאות" data-at="outputs-16" href="https://wa.me/972507979735"><span class="big">16</span><b>יציאות</b><span>אני צריך 16</span></a>
+      <a data-wa="היי דרור, אני מתעניין במכשיר עם 24 יציאות" data-at="outputs-24" href="https://wa.me/972507979735"><span class="big">24</span><b>יציאות</b><span>אני צריך 24</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sky">
+  <div class="wrap net">
+    <div>
+      <h2>שטח גדול? המכשירים מדברים ביניהם.</h2>
+      <p class="lead">מכשיר בחממה, מכשיר בשדה, חיישנים ליד השורשים. כולם עובדים יחד כמערכת אחת, ב&#8209;WiFi.</p>
+      <p class="lead"><b>אין כיסוי WiFi?</b> עוברים ל&#8209;LoRa ומגיעים רחוק יותר.</p>
+      <div class="btns"><a class="btn wa" data-wa="היי דרור, יש לי שטח גדול ואני רוצה כמה מכשירים וחיישנים שעובדים יחד" data-at="network" href="https://wa.me/972507979735"><svg aria-hidden="true"><use href="#i-wa"/></svg>תכנן לי מערכת לשטח שלי</a></div>
+    </div>
+    <svg viewBox="0 0 520 400" role="img" aria-label="תרשים: מכשיר בחממה מחובר ב-WiFi לחיישנים ולמכשיר בגינה, וב-LoRa למכשיר רחוק בשדה">
+      <g fill="none" stroke-width="6" stroke-linecap="round">
+        <path stroke="#0b7a3e" d="M390 90V310M390 90H130"/>
+        <path stroke="#12304f" stroke-dasharray="3 16" d="M390 90 130 310"/>
+      </g>
+      <g fill="#dcebf5"><rect x="352" y="180" width="76" height="40"/><rect x="215" y="180" width="90" height="40"/></g>
+      <g font-size="23"><text x="252" y="76" fill="#07592c">WiFi</text><text x="390" y="208" fill="#07592c">WiFi</text><text x="260" y="208" fill="#12304f">LoRa</text></g>
+      <g><rect x="285" y="40" width="210" height="100" rx="12" fill="#12304f" transform="translate(5)"/><rect x="25" y="40" width="190" height="100" rx="12" fill="#fff"/><rect x="295" y="262" width="200" height="100" rx="12" fill="#fff"/><rect x="25" y="262" width="190" height="100" rx="12" fill="#ffc21a"/></g>
+      <g font-size="25" fill="#0b2138"><text x="395" y="98" fill="#fff">מכשיר בחממה</text><text x="120" y="98">מכשיר בגינה</text><text x="395" y="320">חיישני לחות</text><text x="120" y="308">מכשיר בשדה</text><text x="120" y="338" font-size="19">רחוק, בלי WiFi</text></g>
+    </svg>
   </div>
 </section>
 
