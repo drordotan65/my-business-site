@@ -120,6 +120,13 @@ h1{font-size:clamp(62px,9.2vw,136px);line-height:.86}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
 
+/* customer quotes */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:44px 56px;margin-top:44px}
+.quotes figure{margin:0;border-top:3px solid var(--green);padding-top:22px}
+.quotes img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:18px}
+.quotes blockquote{margin:0;font-size:23px;line-height:1.5}
+.quotes figcaption{margin-top:14px;font-weight:800;color:var(--green-deep)}
+
 details{border-bottom:1px solid #bccbd6}
 summary{cursor:pointer;font-weight:800;font-size:22px;padding:20px 0}
 details p{padding-bottom:22px;max-width:40em}
@@ -193,6 +200,19 @@ footer nav a{padding:8px 0}
     <h2>זה לא ניסוי. זה כבר עובד חמש שנים.</h2>
     <p class="lead">בחממות. בגינות פרטיות גדולות. אצל חקלאים. המחשב הזה עבר קיץ ישראלי אחרי קיץ ישראלי לפני שהוא הגיע אליך.</p>
     <div class="btns"><a class="btn wa" data-wa="היי דרור, אשמח לשמוע איפה המערכת כבר עובדת ואם היא מתאימה לי" data-at="proof" href="https://wa.me/972507979735"><svg aria-hidden="true"><use href="#i-wa"/></svg>ספר לי איפה זה עובד</a></div>
+  </div>
+</section>
+
+<!-- מופיע לבד ברגע שמוסיפים המלצות אמיתיות לרשימה REVIEWS בתחתית הקובץ -->
+<section id="reviews" hidden>
+  <div class="wrap">
+    <h2>אל תאמין לי. תאמין להם.</h2>
+    <div class="quotes"></div>
+    <div class="btns">
+      <a class="btn wa" data-wa="היי דרור, קראתי את ההמלצות ואני רוצה לשמוע על מחשב ההשקיה" data-at="reviews" href="https://wa.me/972507979735"><svg aria-hidden="true"><use href="#i-wa"/></svg>גם אני רוצה כזה</a>
+      <a class="btn call" id="g-reviews" data-at="google-reviews" target="_blank" rel="noopener" hidden>כל הביקורות בגוגל</a>
+    </div>
+    <p class="fine">כבר לקוח שלנו? <a data-at="write-review" href="review.htm">כתוב המלצה, זה לוקח דקה</a></p>
   </div>
 </section>
 
@@ -336,7 +356,7 @@ footer nav a{padding:8px 0}
 <footer><div class="wrap">
   <p><b>דרור מחשבי השקיה</b><br>שירות בכל הארץ. טלפון ווואטסאפ: <a href="tel:+972507979735" data-at="footer" dir="ltr">050-7979735</a></p>
   <nav aria-label="האתר">
-    <a href="index.html">דף הבית</a><a href="irrigation.htm">התקנה ותיקון השקיה</a><a href="contact.htm">צור קשר</a>
+    <a href="index.html">דף הבית</a><a href="irrigation.htm">התקנה ותיקון השקיה</a><a href="contact.htm">צור קשר</a><a data-at="write-review-footer" href="review.htm">לקוח שלנו? כתוב המלצה</a>
   </nav>
   <p class="fine">ההפעלה מרחוק דורשת חיבור לאינטרנט (WiFi או סלולר). חלק מהיכולות תלויות בתצורת המערכת.</p>
 </div></footer>
@@ -351,6 +371,12 @@ footer nav a{padding:8px 0}
 var OFFER_ON  = true;   // false = מסתיר את המבצע מכל הדף
 var OFFER_END = "";     // תאריך סיום אמיתי, למשל "2027-01-31". אחריו המבצע נעלם לבד
 var PHOTOS    = [];     // למשל [["img/controller.jpg","מחשב ההשקיה בחממה"]]
+
+// המלצות: רק של לקוחות אמיתיים שאישרו פרסום. img לא חובה.
+// { text: "מה הלקוח כתב", name: "שם פרטי", place: "יישוב", type: "חממה", img: "img/photo.jpg" },
+var REVIEWS = [
+];
+var GOOGLE_REVIEWS = "";  // קישור לביקורות בגוגל. ריק = הכפתור מוסתר
 // ================================
 
 var end = OFFER_END ? new Date(OFFER_END + "T23:59:59") : null;
@@ -368,6 +394,24 @@ if (PHOTOS.length) {
   document.getElementById("photos").hidden = false;
 }
 
+if (REVIEWS.length) {
+  var q = document.querySelector("#reviews .quotes");
+  REVIEWS.forEach(function (r) {
+    var f = document.createElement("figure");
+    var who = [r.name, r.type, r.place].filter(Boolean).join(", ");
+    if (r.img) {
+      var im = new Image(); im.loading = "lazy"; im.src = r.img; im.alt = "ההתקנה אצל " + who; f.appendChild(im);
+    }
+    var t = document.createElement("blockquote"); t.textContent = r.text; f.appendChild(t);
+    var c = document.createElement("figcaption"); c.textContent = who; f.appendChild(c);
+    q.appendChild(f);
+  });
+  document.getElementById("reviews").hidden = false;
+}
+if (GOOGLE_REVIEWS) {
+  var gr = document.getElementById("g-reviews"); gr.href = GOOGLE_REVIEWS; gr.hidden = false;
+}
+
 document.querySelectorAll("[data-wa]").forEach(function (a) {
   a.href += "?text=" + encodeURIComponent(a.dataset.wa);
 });
@@ -376,7 +420,7 @@ document.querySelectorAll("[data-wa]").forEach(function (a) {
 window.dataLayer = window.dataLayer || [];
 document.querySelectorAll("[data-at]").forEach(function (a) {
   a.addEventListener("click", function () {
-    dataLayer.push({ event: a.href.indexOf("tel:") === 0 ? "click_call" : "click_whatsapp", place: a.dataset.at });
+    dataLayer.push({ event: a.href.indexOf("tel:") === 0 ? "click_call" : a.dataset.wa ? "click_whatsapp" : "click_link", place: a.dataset.at });
   });
 });
 </script>

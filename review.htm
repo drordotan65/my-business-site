@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כתוב המלצה | דרור מחשבי השקיה</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Karantina:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9f7;color:#14222f;font:400 19px/1.55 "Assistant",Arial,sans-serif}
+header{background:#ffc21a;color:#0b2138;padding:36px 20px 40px}
+.wrap{max-width:660px;margin:0 auto}
+.brand,h1{font-family:"Karantina","Arial Narrow",Arial,sans-serif;font-weight:700;margin:0}
+.brand{font-size:32px;line-height:1}
+h1{font-size:clamp(52px,12vw,84px);line-height:.92;margin:14px 0}
+header p:last-child{margin:0;font-size:21px}
+form{padding:34px 20px 56px}
+.f{margin-bottom:26px}
+label,legend{display:block;font-weight:800;margin-bottom:7px;padding:0}
+.opt{font-weight:400;color:#47596a}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid #7b8fa1;border-radius:8px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{display:flex;align-items:center;gap:9px;margin:0;font-weight:600;background:#fff;border:2px solid #7b8fa1;border-radius:8px;padding:10px 16px;min-height:50px;cursor:pointer}
+.pick label:has(:checked){border-color:#0b7a3e;background:#e3f3ea}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+input[type=radio],input[type=checkbox]{width:21px;height:21px;accent-color:#0b7a3e;flex:none;margin:0}
+.ok{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.ok input{margin-top:5px}
+:focus-visible{outline:4px solid #1b7fd1;outline-offset:2px}
+button{width:100%;min-height:60px;border:0;border-radius:8px;background:#0b7a3e;color:#fff;font:800 21px/1.2 "Assistant",Arial,sans-serif;cursor:pointer}
+button:hover{background:#07592c}
+.note{font-size:17px;color:#47596a;margin:14px 0 0}
+a{color:#07592c}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="brand">דרור מחשבי השקיה</p>
+  <h1>איך המערכת עובדת אצלך?</h1>
+  <p>דקה אחת שלך עוזרת לחקלאי או לבעל גינה הבא להחליט.</p>
+</div></header>
+
+<main class="wrap">
+<form id="f">
+  <div class="f"><label for="text">ההמלצה שלך</label>
+    <textarea id="text" required maxlength="600" placeholder="כתוב בחופשיות, במילים שלך"></textarea></div>
+  <div class="f"><label for="before">מה היה קשה לפני המערכת? <span class="opt">(לא חובה)</span></label>
+    <textarea id="before" maxlength="300" style="min-height:76px"></textarea></div>
+
+  <fieldset><legend>איפה המערכת מותקנת?</legend>
+    <div class="pick">
+      <label><input type="radio" name="type" value="חממה" required>חממה</label>
+      <label><input type="radio" name="type" value="שדה">שדה או מטע</label>
+      <label><input type="radio" name="type" value="גינה פרטית">גינה פרטית</label>
+      <label><input type="radio" name="type" value="קבלן גינון">אני קבלן גינון</label>
+    </div>
+  </fieldset>
+
+  <div class="two">
+    <div class="f"><label for="name">שם פרטי</label><input type="text" id="name" required maxlength="40" autocomplete="given-name"></div>
+    <div class="f"><label for="place">יישוב <span class="opt">(לא חובה)</span></label><input type="text" id="place" maxlength="40"></div>
+  </div>
+  <div class="f"><label for="since">כמה זמן המערכת עובדת אצלך? <span class="opt">(לא חובה)</span></label><input type="text" id="since" maxlength="40"></div>
+
+  <div class="f"><label class="ok"><input type="checkbox" id="ok" required><span>אני לקוח של דרור מחשבי השקיה, ואני מאשר לפרסם באתר ובפייסבוק את ההמלצה, השם הפרטי והיישוב, ואת התמונות שאשלח.</span></label></div>
+
+  <button type="submit">המשך לשליחה בוואטסאפ</button>
+  <p class="note">ייפתח וואטסאפ עם ההמלצה כתובה. לחץ שם על שליחה, ואם יש לך תמונה של ההתקנה, צרף אותה אחריה. האתר לא שומר את הפרטים. רוצה להסיר את ההמלצה בעתיד? כתוב לנו ונסיר.</p>
+  <p class="note"><a href="irrigation-systems.htm">חזרה לדף מחשבי ההשקיה</a></p>
+</form>
+</main>
+
+<script>
+function message() {
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var lines = ["המלצת לקוח מהאתר", "", v("text"), "", "שם: " + v("name"),
+    "סוג: " + document.querySelector("[name=type]:checked").value];
+  if (v("place"))  lines.push("יישוב: " + v("place"));
+  if (v("since"))  lines.push("כמה זמן עובדת: " + v("since"));
+  if (v("before")) lines.push("לפני המערכת: " + v("before"));
+  lines.push("אישר פרסום: כן");
+  return lines.join("\n");
+}
+// רווחים בלבד לא נחשבים כתשובה
+["text", "name"].forEach(function (id) {
+  var e = document.getElementById(id);
+  e.addEventListener("input", function () { e.setCustomValidity(e.value && !e.value.trim() ? "נא למלא את השדה" : ""); });
+});
+document.getElementById("f").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  location.href = "https://wa.me/972507979735?text=" + encodeURIComponent(message());
+});
+</script>
+</body>
+</html>
